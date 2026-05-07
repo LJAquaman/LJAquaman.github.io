@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页 | 用户研究 & 人因工程</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --accent-color: #e94560;
+            --secondary-accent: #0f3460;
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --text-color: #2d2d2d;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-accent);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 1.4em;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.92em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 20px;
+            height: 2px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-color);
+            background: rgba(233, 69, 96, 0.08);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .page-wrapper {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.4em;
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-accent));
+            border-radius: 3px;
+        }
+
+        #about {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 70px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid var(--accent-color);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .hero-img {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-img:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        .hero-text h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15em;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05em;
+            margin-bottom: 30px;
+            max-width: 520px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.92em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .contact-links a:first-child {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .contact-links a:first-child:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.25);
+        }
+
+        .contact-links a:not(:first-child):hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+
+
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 35px;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-color), var(--secondary-accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px) translateX(5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-content h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.35em;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tags span {
+            background: rgba(233, 69, 96, 0.08);
+            color: var(--accent-color);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tags span:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 14px;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-image-wrapper {
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(15, 52, 96, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-image-wrapper::after {
+            opacity: 1;
+        }
+
+        .click-hint {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-color);
+            font-size: 0.85em;
+            margin-top: 15px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .click-hint {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+
+
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pub-card {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            background: #fafafa;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pub-card:hover {
+            border-color: var(--accent-color);
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .pub-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pub-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .pub-content h4 {
+            font-size: 1.1em;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .pub-content p {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .pub-journal {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--accent-color);
+        }
+
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .skill-icon.research {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .skill-icon.data {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .skill-icon.tech {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        }
+
+        .skill-card h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: var(--text-muted);
+            font-size: 0.92em;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .skill-bar-wrapper {
+            margin-top: 15px;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-accent));
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            font-size: 0.78em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 24px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(30px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 35px;
+        }
+
+        .modal-body h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-body p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h4 {
+            font-size: 1em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        .modal-section ul li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .modal-section ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-image-wrapper {
+                max-width: 220px;
+                margin: 0 auto;
+            }
+
+            .hero-desc {
+                margin: 0 auto 30px auto;
+            }
+
+            .contact-links {
+                justify-content: center;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .project-image {
+                height: 200px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 4px;
+            }
+
+            .nav-links a {
+                padding: 8px 12px;
+                font-size: 0.85em;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <nav>
+            <div class="logo">LJ<span>Aquaman</span></div>
+            <div class="nav-links">
+                <a href="#about" class="active">关于我</a>
+                <a href="#projects">项目经历</a>
+                <a href="#publications">发表论文</a>
+                <a href="#skills">个人能力</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-wrapper" id="page-content">
+            <section id="about">
+                <div class="hero">
+                    <div class="hero-image-wrapper fade-in">
+                        <img class="hero-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="个人头像">
+                    </div>
+                    <div class="hero-text">
+                        <h1 class="fade-in stagger-1">你好，我是 LJAquaman</h1>
+                        <p class="hero-subtitle fade-in stagger-2">心理学研究生 · 视觉注意与人因工程</p>
+                        <p class="hero-desc fade-in stagger-3">我是一名主修心理学的研究生，研究方向聚焦于视觉搜索与统计学习。我对人类行为与系统交互充满热情，立志于未来在消费电子行业从事人因工程或用户研究工作，致力于将心理学理论应用于实际的软硬件产品优化中。</p>
+                        <div class="contact-links fade-in stagger-4">
+                            <a href="mailto:your_email@example.com">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                Email 联系我
+                            </a>
+                            <a href="https://github.com/LJAquaman" target="_blank">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <div class="section-header">
+                    <span class="section-tag">Experience</span>
+                    <h2 class="section-title">项目经历</h2>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card fade-in" onclick="openModal('project1')">
+                        <div class="project-content">
+                            <h4>基于脑电(EEG)的视觉搜索与奖励调制研究</h4>
+                            <p>在研究中运用支持向量机(SVM)进行空间解码，并结合强化学习模型分析奖励历史对视觉注意力的影响。独立完成了多名被试的行为数据清洗与脑电信号分析工作。</p>
+                            <div class="tags">
+                                <span>实验设计</span>
+                                <span>数据分析</span>
+                                <span>EEG</span>
+                            </div>
+                            <div class="click-hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg>
+                                点击查看详情
+                            </div>
+                        </div>
+                        <div class="project-image-wrapper">
+                            <img class="project-image" src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=250&fit=crop" alt="EEG研究">
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in" onclick="openModal('project2')">
+                        <div class="project-content">
+                            <h4>2021 FSC 中国大学生电动方程式大赛</h4>
+                            <p>作为制动系统首席设计师，带领学弟学妹从零开始学习并完成系统设计，最终获得全国二等奖。积累了丰富的团队协作与工程系统设计经验。</p>
+                            <div class="tags">
+                                <span>团队管理</span>
+                                <span>工程设计</span>
+                                <span>硬件系统</span>
+                            </div>
+                            <div class="click-hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg>
+                                点击查看详情
+                            </div>
+                        </div>
+                        <div class="project-image-wrapper">
+                            <img class="project-image" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop" alt="方程式大赛">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="publications">
+                <div class="section-header">
+                    <span class="section-tag">Publications</span>
+                    <h2 class="section-title">发表论文</h2>
+                </div>
+                <div class="pub-list">
+                    <div class="pub-card fade-in">
+                        <div class="pub-icon">
+                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        </div>
+                        <div class="pub-content">
+                            <h4>奖励历史对视觉搜索效率的调制作用：一项EEG研究</h4>
+                            <p>本研究探讨了奖励反馈如何影响后续视觉搜索任务的注意分配模式，通过分析事件相关电位的变化揭示了奖励调节注意力的神经机制。</p>
+                            <p class="pub-journal">《心理学报》, 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills">
+                <div class="section-header">
+                    <span class="section-tag">Capabilities</span>
+                    <h2 class="section-title">个人能力</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card fade-in stagger-1">
+                        <div class="skill-icon research">🔬</div>
+                        <h4>研究方法</h4>
+                        <ul class="skill-list">
+                            <li>实验心理学设计</li>
+                            <li>用户访谈技巧</li>
+                            <li>可用性测试评估</li>
+                            <li>眼动追踪实验</li>
+                        </ul>
+                        <div class="skill-bar-wrapper">
+                            <span class="skill-tag">熟练度</span>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="90"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card fade-in stagger-2">
+                        <div class="skill-icon data">📊</div>
+                        <h4>数据分析</h4>
+                        <ul class="skill-list">
+                            <li>Python 数据处理</li>
+                            <li>统计学习建模</li>
+                            <li>EEG 信号分析</li>
+                            <li>行为数据清洗</li>
+                        </ul>
+                        <div class="skill-bar-wrapper">
+                            <span class="skill-tag">熟练度</span>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card fade-in stagger-3">
+                        <div class="skill-icon tech">⚙️</div>
+                        <h4>技术工具</h4>
+                        <ul class="skill-list">
+                            <li>Python / MATLAB</li>
+                            <li>Notion (PARA)</li>
+                            <li>硬件系统设计</li>
+                            <li>跨平台开发基础</li>
+                        </ul>
+                        <div class="skill-bar-wrapper">
+                            <span class="skill-tag">熟练度</span>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 LJAquaman. 保留所有权利.</p>
+        <p>基于 GitHub Pages 驱动 | <a href="https://github.com/LJAquaman" target="_blank">访问我的 GitHub</a></p>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+                <div class="modal-section">
+                    <h4>主要职责</h4>
+                    <ul id="modalResponsibilities"></ul>
+                </div>
+                <div class="modal-section">
+                    <h4>技术栈</h4>
+                    <ul id="modalTech"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const projectData = {
+            project1: {
+                title: '基于脑电(EEG)的视觉搜索与奖励调制研究',
+                image: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800&h=400&fit=crop',
+                desc: '本研究聚焦于奖励历史如何调制人类的视觉搜索效率。我们采用高密度EEG记录技术，结合支持向量机(SVM)进行空间解码分析，深入探讨了奖励反馈对后续注意分配的调节机制。',
+                responsibilities: [
+                    '设计并执行完整的视觉搜索实验范式',
+                    '运用MNE-Python进行EEG信号预处理与时频分析',
+                    '使用支持向量机(SVM)进行空间模式分类',
+                    '结合强化学习模型拟合奖励调节的行为数据',
+                    '独立完成15名被试的数据采集与清洗工作'
+                ],
+                tech: ['Python', 'MATLAB', 'MNE-Python', 'SKlearn', '强化学习', 'EEG采集系统']
+            },
+            project2: {
+                title: '2021 FSC 中国大学生电动方程式大赛',
+                image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop',
+                desc: '中国大学生电动方程式大赛是国内最高级别的大学生电动赛车赛事。我作为制动系统负责人，带领10人团队从零开始完成了一套符合赛事安全标准的制动系统设计与验证。',
+                responsibilities: [
+                    '担任制动系统首席设计师，负责整体方案设计',
+                    '协调电气、传动、车身等多个子系统的集成',
+                    '制定测试计划并完成实车赛道验证',
+                    '管理团队进度，制定里程碑节点',
+                    '最终获得全国二等奖的成绩'
+                ],
+                tech: ['CAD三维建模', 'MATLAB/Simulink', '车辆动力学', '制动系统设计', '团队协作']
+            }
+        };
+
+        function openModal(projectId) {
+            const project = projectData[projectId];
+            if (!project) return;
+
+            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalDesc').textContent = project.desc;
+
+            const respList = document.getElementById('modalResponsibilities');
+            const techList = document.getElementById('modalTech');
+            respList.innerHTML = project.responsibilities.map(r => `<li>${r}</li>`).join('');
+            techList.innerHTML = project.tech.map(t => `<li>${t}</li>`).join('');
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        setTimeout(() => {
+            document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width') + '%';
+            });
+        }, 500);
+    </script>
+</body>
+</html>
