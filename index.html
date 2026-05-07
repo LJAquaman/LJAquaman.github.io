@@ -893,6 +893,7 @@
                     <h2 class="section-title" id="projectsTitle">项目经历</h2>
                 </div>
                 <div class="projects-grid" id="projectsGrid">
+                    <p style="color: var(--text-muted); padding: 20px; text-align: center;">⏳ 加载中...</p>
                 </div>
             </section>
 
@@ -902,6 +903,7 @@
                     <h2 class="section-title" id="pubsTitle">发表论文</h2>
                 </div>
                 <div class="pub-list" id="pubsList">
+                    <p style="color: var(--text-muted); padding: 20px; text-align: center;">⏳ 加载中...</p>
                 </div>
             </section>
 
@@ -1110,8 +1112,9 @@
 
         async function loadContent() {
             try {
+                console.log('📥 Loading content.json...');
                 const response = await fetch(CONTENT_FILE + '?t=' + Date.now());
-                if (!response.ok) throw new Error('Failed to load content');
+                if (!response.ok) throw new Error('Failed to load content.json (status: ' + response.status + ')');
                 
                 const newData = await response.json();
                 const dataString = JSON.stringify(newData);
@@ -1121,22 +1124,36 @@
                     lastModified = newModified;
                     siteData = newData;
                     
+                    console.log('✅ content.json loaded');
                     console.log('=== Loading content ===');
                     
                     // 自动从索引文件加载项目
+                    console.log('📂 Loading projects index...');
                     const projectFiles = await loadIndexFile('content/projects/_index.txt');
+                    console.log('📝 Project files:', projectFiles);
                     projectsData = await loadMarkdownFiles('content/projects/', projectFiles);
-                    console.log('Projects loaded:', projectsData.length);
+                    console.log('✅ Projects loaded:', projectsData.length);
                     
                     // 自动从索引文件加载论文
+                    console.log('📂 Loading publications index...');
                     const pubFiles = await loadIndexFile('content/publications/_index.txt');
+                    console.log('📝 Publication files:', pubFiles);
                     publicationsData = await loadMarkdownFiles('content/publications/', pubFiles);
-                    console.log('Publications loaded:', publicationsData.length);
+                    console.log('✅ Publications loaded:', publicationsData.length);
                     
                     renderContent();
                 }
             } catch (error) {
-                console.error('Error loading content:', error);
+                console.error('❌ Error loading content:', error);
+                // 显示错误提示
+                const projectsGrid = document.getElementById('projectsGrid');
+                const pubsList = document.getElementById('pubsList');
+                if (projectsGrid) {
+                    projectsGrid.innerHTML = '<p style="color: var(--accent-color); padding: 20px;">加载失败，请确保文件已上传到GitHub。错误: ' + error.message + '</p>';
+                }
+                if (pubsList) {
+                    pubsList.innerHTML = '<p style="color: var(--accent-color); padding: 20px;">加载失败，请确保文件已上传到GitHub。错误: ' + error.message + '</p>';
+                }
             }
         }
 
@@ -1188,45 +1205,53 @@
             document.getElementById('projectsTitle').textContent = projects.sectionTitle;
             
             const projectsGrid = document.getElementById('projectsGrid');
-            projectsGrid.innerHTML = projectsData.map((project, idx) => `
-                <div class="project-card fade-in" onclick="openModal('${project.id}')" style="transition-delay: ${idx * 0.1}s">
-                    <div class="project-content">
-                        <h4>${project.title}</h4>
-                        <p>${project.shortDesc}</p>
-                        <div class="tags">
-                            ${(Array.isArray(project.tags) ? project.tags : []).map(tag => `<span>${tag}</span>`).join('')}
+            if (projectsData && projectsData.length > 0) {
+                projectsGrid.innerHTML = projectsData.map((project, idx) => `
+                    <div class="project-card fade-in" onclick="openModal('${project.id}')" style="transition-delay: ${idx * 0.1}s">
+                        <div class="project-content">
+                            <h4>${project.title}</h4>
+                            <p>${project.shortDesc}</p>
+                            <div class="tags">
+                                ${(Array.isArray(project.tags) ? project.tags : []).map(tag => `<span>${tag}</span>`).join('')}
+                            </div>
+                            <div class="click-hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 16v-4M12 8h0" />
+                                </svg>
+                                点击查看详情
+                            </div>
                         </div>
-                        <div class="click-hint">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10" />
-                                <path d="M12 16v-4M12 8h0" />
-                            </svg>
-                            点击查看详情
+                        <div class="project-image-wrapper">
+                            <img class="project-image" src="${project.image}" alt="${project.title}">
                         </div>
                     </div>
-                    <div class="project-image-wrapper">
-                        <img class="project-image" src="${project.image}" alt="${project.title}">
-                    </div>
-                </div>
-            `).join('');
+                `).join('');
+            } else {
+                projectsGrid.innerHTML = '<p style="color: var(--text-muted); padding: 40px; text-align: center;">📂 暂无项目数据，请确保 content/projects/ 文件夹和 _index.txt 已上传到 GitHub</p>';
+            }
             
             const pubs = siteData.publications;
             document.getElementById('pubsTag').textContent = pubs.sectionTag;
             document.getElementById('pubsTitle').textContent = pubs.sectionTitle;
             
             const pubsList = document.getElementById('pubsList');
-            pubsList.innerHTML = publicationsData.map((pub, idx) => `
-                <div class="pub-card fade-in" style="transition-delay: ${idx * 0.1}s">
-                    <div class="pub-icon">
-                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" /></svg>
+            if (publicationsData && publicationsData.length > 0) {
+                pubsList.innerHTML = publicationsData.map((pub, idx) => `
+                    <div class="pub-card fade-in" style="transition-delay: ${idx * 0.1}s">
+                        <div class="pub-icon">
+                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" /></svg>
+                        </div>
+                        <div class="pub-content">
+                            <h4>${pub.title}</h4>
+                            <p>${pub.shortDesc}</p>
+                            <p class="pub-journal">${pub.journal}</p>
+                        </div>
                     </div>
-                    <div class="pub-content">
-                        <h4>${pub.title}</h4>
-                        <p>${pub.shortDesc}</p>
-                        <p class="pub-journal">${pub.journal}</p>
-                    </div>
-                </div>
-            `).join('');
+                `).join('');
+            } else {
+                pubsList.innerHTML = '<p style="color: var(--text-muted); padding: 40px; text-align: center;">📂 暂无论文数据，请确保 content/publications/ 文件夹和 _index.txt 已上传到 GitHub</p>';
+            }
             
             const skills = siteData.skills;
             document.getElementById('skillsTag').textContent = skills.sectionTag;
