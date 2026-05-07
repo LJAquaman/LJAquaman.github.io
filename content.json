@@ -1,0 +1,100 @@
+{
+  "site": {
+    "title": "Joe的个人主页 | 机械工程 & 智能传感",
+    "logo": "LJ",
+    "logoHighlight": "Aquaman",
+    "copyright": "2026 LJAquaman. 保留所有权利."
+  },
+  "nav": {
+    "links": [
+      { "text": "关于我", "href": "#about" },
+      { "text": "项目经历", "href": "#projects" },
+      { "text": "发表论文", "href": "#publications" },
+      { "text": "个人能力", "href": "#skills" }
+    ]
+  },
+  "hero": {
+    "name": "你好，我是 LiJie",
+    "title": "机械工程 · 智能传感器 · 自动化工程师",
+    "description": [
+      "一名机械工程硕士研究生，研究方向微纳传感技术。",
+      "一名自动化工程师，致力于提高产品良率、一致性、可靠性方面的工作。",
+      "对健康监测领域充满热情，目前正在将智能传感器技术应用于实际的产品中。"
+    ],
+    "avatar": "头像.png",
+    "contacts": [
+      {
+        "type": "email",
+        "text": "Email 联系我",
+        "href": "mailto:joe_li2023@163.com"
+      },
+      {
+        "type": "github",
+        "text": "GitHub",
+        "href": "https://github.com/LJAquaman"
+      }
+    ],
+    "resumes": [
+      {
+        "text": "简历 (CN)",
+        "href": "个人简历-李杰.pdf",
+        "icon": ""
+      },
+      {
+        "text": "Resume (EN)",
+        "href": "Resume-LiJie.pdf",
+        "icon": ""
+      }
+    ]
+  },
+  "projects": {
+    "sectionTag": "Experience",
+    "sectionTitle": "项目经历"
+  },
+  "publications": {
+    "sectionTag": "Publications",
+    "sectionTitle": "发表论文"
+  },
+  "skills": {
+    "sectionTag": "Capabilities",
+    "sectionTitle": "个人能力",
+    "categories": [
+      {
+        "title": "硬件设计",
+        "icon": "🔧",
+        "iconClass": "hardware",
+        "skills": [
+          "传感器设计（微纳加工/拓扑优化）",
+          "STM32/ESP32 单片机开发",
+          "4层板以上 PCB Layout",
+          "软/硬件开发流程"
+        ],
+        "proficiency": 90
+      },
+      {
+        "title": "仿真工具",
+        "icon": "💻",
+        "iconClass": "simulation",
+        "skills": [
+          "COMSOL 传热仿真",
+          "COMSOL 拓扑优化",
+          "SolidWorks 3D建模",
+          "有限元分析"
+        ],
+        "proficiency": 85
+      },
+      {
+        "title": "编程能力",
+        "icon": "⚙️",
+        "iconClass": "programming",
+        "skills": [
+          "Python 数据处理",
+          "MATLAB 仿真",
+          "C/C++ 嵌入式开发",
+          "自动化测试脚本"
+        ],
+        "proficiency": 80
+      }
+    ]
+  }
+}

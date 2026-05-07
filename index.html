@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人主页 | 用户研究 & 人因工程</title>
+    <title>我的个人主页 | 机械工程 & 智能传感</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --primary-color: #1a1a2e;
@@ -63,7 +66,7 @@
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
             position: fixed;
             width: 100%;
             top: 0;
@@ -73,7 +76,7 @@
 
         header.scrolled {
             background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         }
 
         nav {
@@ -233,7 +236,7 @@
             aspect-ratio: 1;
             border-radius: 18px;
             object-fit: cover;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
             transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -260,7 +263,13 @@
             color: var(--text-muted);
             font-size: 1.05em;
             margin-bottom: 30px;
-            max-width: 520px;
+            max-width: 700px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .contact-links {
@@ -270,6 +279,10 @@
         }
 
         .contact-links a {
+            flex: 1;
+            min-width: 160px;
+            max-width: 200px;
+            justify-content: center;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -281,27 +294,49 @@
             font-size: 0.92em;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1.5px solid var(--border-color);
+            background: white;
         }
 
-        .contact-links a:first-child {
+        .contact-links a:hover {
             background: var(--primary-color);
             color: white;
             border-color: var(--primary-color);
-        }
-
-        .contact-links a:first-child:hover {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         }
 
-        .contact-links a:not(:first-child):hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
+        .resume-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .resume-links a {
+            flex: 1;
+            min-width: 160px;
+            max-width: 200px;
+            justify-content: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.92em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid var(--border-color);
+            background: white;
+        }
+
+        .resume-links a:hover {
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-accent));
+            color: white;
+            border-color: transparent;
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.3);
         }
-
 
 
         .projects-grid {
@@ -318,7 +353,7 @@
             grid-template-columns: 1fr 280px;
             gap: 35px;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
             border: 1px solid var(--border-color);
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -340,7 +375,7 @@
 
         .project-card:hover {
             transform: translateY(-5px) translateX(5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
         }
 
         .project-card:hover::before {
@@ -455,7 +490,7 @@
         .pub-card:hover {
             border-color: var(--accent-color);
             transform: translateX(8px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
         }
 
         .pub-icon {
@@ -510,7 +545,7 @@
 
         .skill-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
             border-color: var(--accent-color);
         }
 
@@ -601,7 +636,7 @@
 
         footer {
             background: var(--primary-color);
-            color: rgba(255,255,255,0.7);
+            color: rgba(255, 255, 255, 0.7);
             text-align: center;
             padding: 40px;
             font-size: 0.9em;
@@ -622,7 +657,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(8px);
             z-index: 2000;
             display: flex;
@@ -641,9 +676,9 @@
         .modal {
             background: var(--card-bg);
             border-radius: 24px;
-            max-width: 650px;
+            max-width: 900px;
             width: 90%;
-            max-height: 80vh;
+            max-height: 85vh;
             overflow-y: auto;
             transform: scale(0.9) translateY(30px);
             transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -672,7 +707,7 @@
             right: 20px;
             width: 40px;
             height: 40px;
-            background: rgba(255,255,255,0.9);
+            background: rgba(255, 255, 255, 0.9);
             border: none;
             border-radius: 50%;
             cursor: pointer;
@@ -755,6 +790,10 @@
                 justify-content: center;
             }
 
+            .resume-links {
+                justify-content: center;
+            }
+
             .project-card {
                 grid-template-columns: 1fr;
             }
@@ -788,18 +827,35 @@
             transform: translateY(0);
         }
 
-        .stagger-1 { transition-delay: 0.1s; }
-        .stagger-2 { transition-delay: 0.2s; }
-        .stagger-3 { transition-delay: 0.3s; }
-        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .pdf-download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.3);
+        }
     </style>
 </head>
+
 <body>
 
     <header id="header">
         <nav>
-            <div class="logo">LJ<span>Aquaman</span></div>
-            <div class="nav-links">
+            <div class="logo" id="siteLogo">LJ<span>Aquaman</span></div>
+            <div class="nav-links" id="navLinks">
                 <a href="#about" class="active">关于我</a>
                 <a href="#projects">项目经历</a>
                 <a href="#publications">发表论文</a>
@@ -813,21 +869,19 @@
             <section id="about">
                 <div class="hero">
                     <div class="hero-image-wrapper fade-in">
-                        <img class="hero-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="个人头像">
+                        <img class="hero-img" id="heroAvatar"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+                            alt="个人头像">
                     </div>
                     <div class="hero-text">
-                        <h1 class="fade-in stagger-1">你好，我是 LJAquaman</h1>
-                        <p class="hero-subtitle fade-in stagger-2">心理学研究生 · 视觉注意与人因工程</p>
-                        <p class="hero-desc fade-in stagger-3">我是一名主修心理学的研究生，研究方向聚焦于视觉搜索与统计学习。我对人类行为与系统交互充满热情，立志于未来在消费电子行业从事人因工程或用户研究工作，致力于将心理学理论应用于实际的软硬件产品优化中。</p>
-                        <div class="contact-links fade-in stagger-4">
-                            <a href="mailto:your_email@example.com">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                Email 联系我
-                            </a>
-                            <a href="https://github.com/LJAquaman" target="_blank">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                                GitHub
-                            </a>
+                        <h1 class="fade-in stagger-1" id="heroName">你好，我是 LJAquaman</h1>
+                        <p class="hero-subtitle fade-in stagger-2" id="heroTitle">机械工程 · 智能传感器 · 自动化工程师</p>
+                        <p class="hero-desc fade-in stagger-3" id="heroDesc">
+                            我是一名主修机械工程的研究生，研究方向聚焦于智能传感器。我对人类行为与系统交互充满热情，未来在消费电子行业从自动化设备，致力于将智能传感器技术应用于实际的软硬件产品优化中。
+                        </p>
+                        <div class="contact-links fade-in stagger-4" id="contactLinks">
+                        </div>
+                        <div class="resume-links fade-in stagger-4" id="resumeLinks" style="margin-top: 20px;">
                         </div>
                     </div>
                 </div>
@@ -835,132 +889,35 @@
 
             <section id="projects">
                 <div class="section-header">
-                    <span class="section-tag">Experience</span>
-                    <h2 class="section-title">项目经历</h2>
+                    <span class="section-tag" id="projectsTag">Experience</span>
+                    <h2 class="section-title" id="projectsTitle">项目经历</h2>
                 </div>
-                <div class="projects-grid">
-                    <div class="project-card fade-in" onclick="openModal('project1')">
-                        <div class="project-content">
-                            <h4>基于脑电(EEG)的视觉搜索与奖励调制研究</h4>
-                            <p>在研究中运用支持向量机(SVM)进行空间解码，并结合强化学习模型分析奖励历史对视觉注意力的影响。独立完成了多名被试的行为数据清洗与脑电信号分析工作。</p>
-                            <div class="tags">
-                                <span>实验设计</span>
-                                <span>数据分析</span>
-                                <span>EEG</span>
-                            </div>
-                            <div class="click-hint">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg>
-                                点击查看详情
-                            </div>
-                        </div>
-                        <div class="project-image-wrapper">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=250&fit=crop" alt="EEG研究">
-                        </div>
-                    </div>
-
-                    <div class="project-card fade-in" onclick="openModal('project2')">
-                        <div class="project-content">
-                            <h4>2021 FSC 中国大学生电动方程式大赛</h4>
-                            <p>作为制动系统首席设计师，带领学弟学妹从零开始学习并完成系统设计，最终获得全国二等奖。积累了丰富的团队协作与工程系统设计经验。</p>
-                            <div class="tags">
-                                <span>团队管理</span>
-                                <span>工程设计</span>
-                                <span>硬件系统</span>
-                            </div>
-                            <div class="click-hint">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h0"/></svg>
-                                点击查看详情
-                            </div>
-                        </div>
-                        <div class="project-image-wrapper">
-                            <img class="project-image" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop" alt="方程式大赛">
-                        </div>
-                    </div>
+                <div class="projects-grid" id="projectsGrid">
                 </div>
             </section>
 
             <section id="publications">
                 <div class="section-header">
-                    <span class="section-tag">Publications</span>
-                    <h2 class="section-title">发表论文</h2>
+                    <span class="section-tag" id="pubsTag">Publications</span>
+                    <h2 class="section-title" id="pubsTitle">发表论文</h2>
                 </div>
-                <div class="pub-list">
-                    <div class="pub-card fade-in">
-                        <div class="pub-icon">
-                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                        </div>
-                        <div class="pub-content">
-                            <h4>奖励历史对视觉搜索效率的调制作用：一项EEG研究</h4>
-                            <p>本研究探讨了奖励反馈如何影响后续视觉搜索任务的注意分配模式，通过分析事件相关电位的变化揭示了奖励调节注意力的神经机制。</p>
-                            <p class="pub-journal">《心理学报》, 2025</p>
-                        </div>
-                    </div>
+                <div class="pub-list" id="pubsList">
                 </div>
             </section>
 
             <section id="skills">
                 <div class="section-header">
-                    <span class="section-tag">Capabilities</span>
-                    <h2 class="section-title">个人能力</h2>
+                    <span class="section-tag" id="skillsTag">Capabilities</span>
+                    <h2 class="section-title" id="skillsTitle">个人能力</h2>
                 </div>
-                <div class="skills-grid">
-                    <div class="skill-card fade-in stagger-1">
-                        <div class="skill-icon research">🔬</div>
-                        <h4>研究方法</h4>
-                        <ul class="skill-list">
-                            <li>实验心理学设计</li>
-                            <li>用户访谈技巧</li>
-                            <li>可用性测试评估</li>
-                            <li>眼动追踪实验</li>
-                        </ul>
-                        <div class="skill-bar-wrapper">
-                            <span class="skill-tag">熟练度</span>
-                            <div class="skill-bar">
-                                <div class="skill-bar-fill" data-width="90"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card fade-in stagger-2">
-                        <div class="skill-icon data">📊</div>
-                        <h4>数据分析</h4>
-                        <ul class="skill-list">
-                            <li>Python 数据处理</li>
-                            <li>统计学习建模</li>
-                            <li>EEG 信号分析</li>
-                            <li>行为数据清洗</li>
-                        </ul>
-                        <div class="skill-bar-wrapper">
-                            <span class="skill-tag">熟练度</span>
-                            <div class="skill-bar">
-                                <div class="skill-bar-fill" data-width="85"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-card fade-in stagger-3">
-                        <div class="skill-icon tech">⚙️</div>
-                        <h4>技术工具</h4>
-                        <ul class="skill-list">
-                            <li>Python / MATLAB</li>
-                            <li>Notion (PARA)</li>
-                            <li>硬件系统设计</li>
-                            <li>跨平台开发基础</li>
-                        </ul>
-                        <div class="skill-bar-wrapper">
-                            <span class="skill-tag">熟练度</span>
-                            <div class="skill-bar">
-                                <div class="skill-bar-fill" data-width="75"></div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="skills-grid" id="skillsGrid">
                 </div>
             </section>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 LJAquaman. 保留所有权利.</p>
+        <p id="footerCopyright">&copy; 2026 LJAquaman. 保留所有权利.</p>
         <p>基于 GitHub Pages 驱动 | <a href="https://github.com/LJAquaman" target="_blank">访问我的 GitHub</a></p>
     </footer>
 
@@ -972,6 +929,16 @@
             </div>
             <div class="modal-body">
                 <h3 id="modalTitle"></h3>
+                <div id="pdfDownloadSection" style="margin-bottom: 20px; display: none;">
+                    <p id="journalInfo" style="color: var(--accent-color); font-weight: 500; margin-bottom: 10px;"></p>
+                    <a id="pdfDownloadBtn" href="#" download class="pdf-download-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: linear-gradient(135deg, var(--accent-color), var(--secondary-accent)); color: white; text-decoration: none; border-radius: 8px; font-weight: 500; transition: all 0.3s;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8zm0l-6-6zm-1 2l5 5h-5V4zm14H6V4h7v5z"/>
+                            <path d="M14 12h4v2h-4zM14 16h4v2h-4zM6 12h4v2H6zM6 16h4v2H6z"/>
+                        </svg>
+                        下载论文PDF
+                    </a>
+                </div>
                 <p id="modalDesc"></p>
                 <div class="modal-section">
                     <h4>主要职责</h4>
@@ -986,47 +953,341 @@
     </div>
 
     <script>
-        const projectData = {
-            project1: {
-                title: '基于脑电(EEG)的视觉搜索与奖励调制研究',
-                image: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800&h=400&fit=crop',
-                desc: '本研究聚焦于奖励历史如何调制人类的视觉搜索效率。我们采用高密度EEG记录技术，结合支持向量机(SVM)进行空间解码分析，深入探讨了奖励反馈对后续注意分配的调节机制。',
-                responsibilities: [
-                    '设计并执行完整的视觉搜索实验范式',
-                    '运用MNE-Python进行EEG信号预处理与时频分析',
-                    '使用支持向量机(SVM)进行空间模式分类',
-                    '结合强化学习模型拟合奖励调节的行为数据',
-                    '独立完成15名被试的数据采集与清洗工作'
-                ],
-                tech: ['Python', 'MATLAB', 'MNE-Python', 'SKlearn', '强化学习', 'EEG采集系统']
-            },
-            project2: {
-                title: '2021 FSC 中国大学生电动方程式大赛',
-                image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop',
-                desc: '中国大学生电动方程式大赛是国内最高级别的大学生电动赛车赛事。我作为制动系统负责人，带领10人团队从零开始完成了一套符合赛事安全标准的制动系统设计与验证。',
-                responsibilities: [
-                    '担任制动系统首席设计师，负责整体方案设计',
-                    '协调电气、传动、车身等多个子系统的集成',
-                    '制定测试计划并完成实车赛道验证',
-                    '管理团队进度，制定里程碑节点',
-                    '最终获得全国二等奖的成绩'
-                ],
-                tech: ['CAD三维建模', 'MATLAB/Simulink', '车辆动力学', '制动系统设计', '团队协作']
+        let siteData = null;
+        let projectsData = [];
+        let publicationsData = [];
+        let lastModified = null;
+        const CONTENT_FILE = 'content.json';
+        const POLL_INTERVAL = 3000;
+
+        function parseMarkdown(md) {
+            const frontMatterMatch = md.match(/^---\s*[\r\n]+([\s\S]*?)\s*[\r\n]+---\s*[\r\n]?([\s\S]*)$/);
+            if (!frontMatterMatch) {
+                return { meta: {}, content: md };
             }
-        };
+            const frontMatter = frontMatterMatch[1];
+            const content = frontMatterMatch[2];
+            const meta = {};
+            let currentKey = null;
+            frontMatter.split('\n').forEach(line => {
+                const trimmedLine = line.trim();
+                if (!trimmedLine) return;
+                const match = trimmedLine.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
+                if (match) {
+                    currentKey = match[1].trim();
+                    let value = match[2].trim();
+                    if (value.startsWith('"') && value.endsWith('"')) {
+                        value = value.substring(1, value.length - 1);
+                    }
+                    meta[currentKey] = value;
+                } else if (trimmedLine.startsWith('-')) {
+                    if (currentKey) {
+                        if (!Array.isArray(meta[currentKey])) {
+                            meta[currentKey] = [];
+                        }
+                        meta[currentKey].push(trimmedLine.substring(1).trim());
+                    }
+                }
+            });
+            return { meta, content };
+        }
+
+        function simpleMarkdownToHTML(md) {
+            // 先按行处理
+            const lines = md.trim().split('\n');
+            let html = '';
+            let inList = false;
+            
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i].trim();
+                
+                if (!line) {
+                    // 空行
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    continue;
+                }
+                
+                // 处理标题
+                if (line.startsWith('### ')) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    html += '<h4 style="margin: 25px 0 12px 0; color: var(--primary-color); font-size: 1.25em; font-weight: 600;">' + line.substring(4) + '</h4>';
+                } else if (line.startsWith('## ')) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    html += '<h3 style="margin: 30px 0 15px 0; color: var(--primary-color); font-size: 1.4em; font-weight: 600;">' + line.substring(3) + '</h3>';
+                } else if (line.startsWith('# ')) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    html += '<h2 style="margin: 35px 0 18px 0; color: var(--primary-color); font-size: 1.6em; font-weight: 700;">' + line.substring(2) + '</h2>';
+                } else if (line.startsWith('- ')) {
+                    // 列表项
+                    if (!inList) {
+                        html += '<ul style="margin: 10px 0 20px 25px; line-height: 2;">';
+                        inList = true;
+                    }
+                    // 处理列表项中的粗体
+                    let content = line.substring(2);
+                    content = content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    content = content.replace(/\*(.*?)\*/g, '<em>$1</em>');
+                    html += '<li style="margin-bottom: 8px;">' + content + '</li>';
+                } else {
+                    // 普通段落
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    // 处理粗体
+                    let content = line;
+                    content = content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    content = content.replace(/\*(.*?)\*/g, '<em>$1</em>');
+                    html += '<p style="margin: 10px 0; line-height: 2; color: var(--text-muted);">' + content + '</p>';
+                }
+            }
+            
+            // 确保关闭列表
+            if (inList) {
+                html += '</ul>';
+            }
+            
+            return html;
+        }
+
+        function extractFirstParagraph(content) {
+            const lines = content.split('\n').filter(line => line.trim());
+            return lines[0] || '';
+        }
+
+        async function loadIndexFile(indexPath) {
+            try {
+                const response = await fetch(indexPath + '?t=' + Date.now());
+                if (!response.ok) {
+                    console.log('Index file not found:', indexPath);
+                    return [];
+                }
+                const text = await response.text();
+                const files = text.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line && !line.startsWith('#'));
+                console.log('Loaded from', indexPath, ':', files);
+                return files;
+            } catch (error) {
+                console.error('Error loading index file:', indexPath, error);
+                return [];
+            }
+        }
+
+        async function loadMarkdownFiles(basePath, fileNames) {
+            const results = [];
+            for (const fileName of fileNames) {
+                const filePath = basePath + fileName;
+                try {
+                    console.log('Loading:', filePath);
+                    const response = await fetch(filePath + '?t=' + Date.now());
+                    if (!response.ok) {
+                        console.log('File not found:', filePath);
+                        continue;
+                    }
+                    const md = await response.text();
+                    const { meta, content } = parseMarkdown(md);
+                    results.push({ ...meta, content, shortDesc: extractFirstParagraph(content) });
+                    console.log('Loaded successfully:', filePath);
+                } catch (error) {
+                    console.error('Error loading', filePath, error);
+                }
+            }
+            return results;
+        }
+
+        async function loadContent() {
+            try {
+                const response = await fetch(CONTENT_FILE + '?t=' + Date.now());
+                if (!response.ok) throw new Error('Failed to load content');
+                
+                const newData = await response.json();
+                const dataString = JSON.stringify(newData);
+                const newModified = dataString.length + dataString.slice(-50);
+                
+                if (newModified !== lastModified) {
+                    lastModified = newModified;
+                    siteData = newData;
+                    
+                    console.log('=== Loading content ===');
+                    
+                    // 自动从索引文件加载项目
+                    const projectFiles = await loadIndexFile('content/projects/_index.txt');
+                    projectsData = await loadMarkdownFiles('content/projects/', projectFiles);
+                    console.log('Projects loaded:', projectsData.length);
+                    
+                    // 自动从索引文件加载论文
+                    const pubFiles = await loadIndexFile('content/publications/_index.txt');
+                    publicationsData = await loadMarkdownFiles('content/publications/', pubFiles);
+                    console.log('Publications loaded:', publicationsData.length);
+                    
+                    renderContent();
+                }
+            } catch (error) {
+                console.error('Error loading content:', error);
+            }
+        }
+
+        function renderContent() {
+            document.title = siteData.site.title;
+            
+            const siteLogo = document.getElementById('siteLogo');
+            siteLogo.innerHTML = `${siteData.site.logo}<span>${siteData.site.logoHighlight}</span>`;
+            
+            document.getElementById('footerCopyright').textContent = `© ${siteData.site.copyright}`;
+            
+            const navLinks = document.getElementById('navLinks');
+            navLinks.innerHTML = siteData.nav.links.map((link, idx) => 
+                `<a href="${link.href}" class="${idx === 0 ? 'active' : ''}">${link.text}</a>`
+            ).join('');
+            
+            const hero = siteData.hero;
+            document.getElementById('heroAvatar').src = hero.avatar;
+            document.getElementById('heroName').textContent = hero.name;
+            document.getElementById('heroTitle').textContent = hero.title;
+            
+            const heroDesc = document.getElementById('heroDesc');
+            if (Array.isArray(hero.description)) {
+                heroDesc.innerHTML = hero.description.map(line => `<p style="margin: 0 0 10px 0;">${line}</p>`).join('');
+            } else {
+                heroDesc.textContent = hero.description;
+            }
+            
+            const contactLinks = document.getElementById('contactLinks');
+            contactLinks.innerHTML = hero.contacts.map((contact, idx) => {
+                let icon = '';
+                if (contact.type === 'email') {
+                    icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>';
+                } else if (contact.type === 'github') {
+                    icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>';
+                }
+                return `<a href="${contact.href}" ${contact.type === 'github' ? 'target="_blank"' : ''} class="${idx === 0 ? '' : ''}">${icon}${contact.text}</a>`;
+            }).join('');
+
+            const resumeLinks = document.getElementById('resumeLinks');
+            if (hero.resumes && hero.resumes.length > 0) {
+                resumeLinks.innerHTML = hero.resumes.map(resume => {
+                    return `<a href="${resume.href}" download target="_blank">${resume.icon} ${resume.text}</a>`;
+                }).join('');
+            }
+            
+            const projects = siteData.projects;
+            document.getElementById('projectsTag').textContent = projects.sectionTag;
+            document.getElementById('projectsTitle').textContent = projects.sectionTitle;
+            
+            const projectsGrid = document.getElementById('projectsGrid');
+            projectsGrid.innerHTML = projectsData.map((project, idx) => `
+                <div class="project-card fade-in" onclick="openModal('${project.id}')" style="transition-delay: ${idx * 0.1}s">
+                    <div class="project-content">
+                        <h4>${project.title}</h4>
+                        <p>${project.shortDesc}</p>
+                        <div class="tags">
+                            ${(Array.isArray(project.tags) ? project.tags : []).map(tag => `<span>${tag}</span>`).join('')}
+                        </div>
+                        <div class="click-hint">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 16v-4M12 8h0" />
+                            </svg>
+                            点击查看详情
+                        </div>
+                    </div>
+                    <div class="project-image-wrapper">
+                        <img class="project-image" src="${project.image}" alt="${project.title}">
+                    </div>
+                </div>
+            `).join('');
+            
+            const pubs = siteData.publications;
+            document.getElementById('pubsTag').textContent = pubs.sectionTag;
+            document.getElementById('pubsTitle').textContent = pubs.sectionTitle;
+            
+            const pubsList = document.getElementById('pubsList');
+            pubsList.innerHTML = publicationsData.map((pub, idx) => `
+                <div class="pub-card fade-in" style="transition-delay: ${idx * 0.1}s">
+                    <div class="pub-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" /></svg>
+                    </div>
+                    <div class="pub-content">
+                        <h4>${pub.title}</h4>
+                        <p>${pub.shortDesc}</p>
+                        <p class="pub-journal">${pub.journal}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            const skills = siteData.skills;
+            document.getElementById('skillsTag').textContent = skills.sectionTag;
+            document.getElementById('skillsTitle').textContent = skills.sectionTitle;
+            
+            const skillsGrid = document.getElementById('skillsGrid');
+            skillsGrid.innerHTML = skills.categories.map((cat, idx) => `
+                <div class="skill-card fade-in stagger-${idx + 1}">
+                    <div class="skill-icon ${cat.iconClass}">${cat.icon}</div>
+                    <h4>${cat.title}</h4>
+                    <ul class="skill-list">
+                        ${cat.skills.map(skill => `<li>${skill}</li>`).join('')}
+                    </ul>
+                    <div class="skill-bar-wrapper">
+                        <span class="skill-tag">熟练度</span>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="${cat.proficiency}"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            initIntersectionObserver();
+            initSkillBars();
+            updateNavEventListeners();
+        }
 
         function openModal(projectId) {
-            const project = projectData[projectId];
+            const project = projectsData.find(p => p.id === projectId);
             if (!project) return;
 
-            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalImage').src = project.modalImage || project.image;
             document.getElementById('modalTitle').textContent = project.title;
-            document.getElementById('modalDesc').textContent = project.desc;
+            
+            // PDF下载按钮
+            const pdfSection = document.getElementById('pdfDownloadSection');
+            const pdfBtn = document.getElementById('pdfDownloadBtn');
+            const journalInfo = document.getElementById('journalInfo');
+            
+            if (project.pdf) {
+                pdfSection.style.display = 'block';
+                pdfBtn.href = project.pdf;
+                pdfBtn.setAttribute('download', project.pdf);
+                if (project.journal) {
+                    journalInfo.textContent = '📄 ' + project.journal;
+                    journalInfo.style.display = 'block';
+                } else {
+                    journalInfo.style.display = 'none';
+                }
+            } else {
+                pdfSection.style.display = 'none';
+            }
+            
+            // 直接显示所有内容，不进行拆分
+            const contentHtml = simpleMarkdownToHTML(project.content);
+            const modalDesc = document.getElementById('modalDesc');
+            modalDesc.innerHTML = contentHtml;
 
-            const respList = document.getElementById('modalResponsibilities');
-            const techList = document.getElementById('modalTech');
-            respList.innerHTML = project.responsibilities.map(r => `<li>${r}</li>`).join('');
-            techList.innerHTML = project.tech.map(t => `<li>${t}</li>`).join('');
+            // 隐藏专门的职责和技术栈区域
+            document.getElementById('modalResponsibilities').parentElement.style.display = 'none';
+            document.getElementById('modalTech').parentElement.style.display = 'none';
 
             document.getElementById('modalOverlay').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1037,20 +1298,20 @@
             document.body.style.overflow = '';
         }
 
-        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        document.getElementById('modalOverlay').addEventListener('click', function (e) {
             if (e.target === this) {
                 closeModal();
             }
         });
 
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeModal();
             }
         });
 
         const header = document.getElementById('header');
-        window.addEventListener('scroll', function() {
+        window.addEventListener('scroll', function () {
             if (window.scrollY > 50) {
                 header.classList.add('scrolled');
             } else {
@@ -1058,9 +1319,7 @@
             }
         });
 
-        const navLinks = document.querySelectorAll('.nav-links a');
-        const sections = document.querySelectorAll('section');
-
+        let sections = [];
         function updateActiveNav() {
             let current = '';
             sections.forEach(section => {
@@ -1070,6 +1329,7 @@
                 }
             });
 
+            const navLinks = document.querySelectorAll('.nav-links a');
             navLinks.forEach(link => {
                 link.classList.remove('active');
                 if (link.getAttribute('href') === '#' + current) {
@@ -1078,30 +1338,42 @@
             });
         }
 
-        window.addEventListener('scroll', updateActiveNav);
+        function updateNavEventListeners() {
+            sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+        }
 
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        function initIntersectionObserver() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
             });
-        }, observerOptions);
+        }
 
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
+        function initSkillBars() {
+            setTimeout(() => {
+                document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width') + '%';
+                });
+            }, 500);
+        }
 
-        setTimeout(() => {
-            document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                bar.style.width = bar.getAttribute('data-width') + '%';
-            });
-        }, 500);
+        loadContent();
+        setInterval(loadContent, POLL_INTERVAL);
     </script>
 </body>
+
 </html>
