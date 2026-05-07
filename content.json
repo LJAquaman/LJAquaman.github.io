@@ -37,12 +37,12 @@
     "resumes": [
       {
         "text": "简历 (CN)",
-        "href": "个人简历-李杰.pdf",
+        "href": "cv_chinese.pdf",
         "icon": ""
       },
       {
         "text": "Resume (EN)",
-        "href": "Resume-LiJie.pdf",
+        "href": "cv_english.pdf",
         "icon": ""
       }
     ]

@@ -7,9 +7,9 @@ tags:
   - 高温度分辨率
   - 高动态响应能力
   - 纳米铂薄膜
-image: content/projects/02-Project2-封面.png
-modalImage: content/projects/02-Project2-封面.png
-pdf: 2-（一作，IF4.5）A Nano-Platinum-Thin-Film Sensor With Milli-Thermal Resolution and Microsec Response.pdf
+image: content/projects/02_cover.png
+modalImage: content/projects/02_cover.png
+pdf: paper_nanosensor.pdf
 journal: IEEE Sensors Journal, IF=4.5
 ---
 

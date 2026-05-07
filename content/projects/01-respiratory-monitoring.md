@@ -6,9 +6,9 @@ tags:
   - 呼吸监测
   - 智能传感器
   - 异质集成
-image: content/projects/01-Project1-封面.png
-modalImage: content/projects/01-Project1-封面.png
-pdf: 1-（一作，IF9.1）Respiratory Monitoring Device Based on Heterogeneously Integrated Highly Thermosensitive and Fast Re.pdf
+image: content/projects/01_cover.png
+modalImage: content/projects/01_cover.png
+pdf: paper_respiratory_monitoring.pdf
 journal: ACS Sensors, IF=9.1
 ---
 
