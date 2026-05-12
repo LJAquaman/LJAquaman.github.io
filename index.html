@@ -1129,14 +1129,14 @@
                     
                     // 自动从索引文件加载项目
                     console.log('📂 Loading projects index...');
-                    const projectFiles = await loadIndexFile('content/projects/_index.txt');
+                    const projectFiles = await loadIndexFile('content/projects/index.txt');
                     console.log('📝 Project files:', projectFiles);
                     projectsData = await loadMarkdownFiles('content/projects/', projectFiles);
                     console.log('✅ Projects loaded:', projectsData.length);
                     
                     // 自动从索引文件加载论文
                     console.log('📂 Loading publications index...');
-                    const pubFiles = await loadIndexFile('content/publications/_index.txt');
+                    const pubFiles = await loadIndexFile('content/publications/index.txt');
                     console.log('📝 Publication files:', pubFiles);
                     publicationsData = await loadMarkdownFiles('content/publications/', pubFiles);
                     console.log('✅ Publications loaded:', publicationsData.length);
